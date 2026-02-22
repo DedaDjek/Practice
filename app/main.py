@@ -1,21 +1,12 @@
-from db.crud import *
+from fastapi import FastAPI
+from .api import books, categories
 
-def main():
-    categories = get_all_categories()
-    print("Категории:")
-    for category in categories:
-        print(f"  {category.id}: {category.title}")
-    
-    books = get_all_books()
-    print("\nКниги:")
-    for book in books:
-        category_name = book.category.title if book.category else "Без категории"
-        print(f"  {book.id}: {book.title} - {book.price} руб. ({category_name})")
-        if book.description:
-            print(f"Описание: {book.description}")
-        if book.url:
-            print(f"Ссылка: {book.url}")
+app = FastAPI()
 
+app.include_router(books.router)
+app.include_router(categories.router)
 
-if __name__ == "__main__":
-    main()
+@app.get("/health", tags=["health"])
+def health_check():
+    """Проверка работоспособности сервиса"""
+    return {"status": "ok", "message": "Сервис работает"}
