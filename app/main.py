@@ -8,5 +8,4 @@ app.include_router(categories.router)
 
 @app.get("/health", tags=["health"])
 def health_check():
-    """Проверка работоспособности сервиса"""
     return {"status": "ok", "message": "Сервис работает"}
